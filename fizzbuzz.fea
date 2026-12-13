@@ -1,0 +1,53 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+lookup ADD0 {
+  sub zero by zero.s0;
+  sub one by one.s1;
+  sub two by two.s2;
+  sub three by three.s0;
+  sub four by four.s1;
+  sub five by five.s2;
+  sub six by six.s0;
+  sub seven by seven.s1;
+  sub eight by eight.s2;
+  sub nine by nine.s0;
+} ADD0;
+lookup ADD1 {
+  sub zero by zero.s1;
+  sub one by one.s2;
+  sub two by two.s0;
+  sub three by three.s1;
+  sub four by four.s2;
+  sub five by five.s0;
+  sub six by six.s1;
+  sub seven by seven.s2;
+  sub eight by eight.s0;
+  sub nine by nine.s1;
+} ADD1;
+lookup ADD2 {
+  sub zero by zero.s2;
+  sub one by one.s0;
+  sub two by two.s1;
+  sub three by three.s2;
+  sub four by four.s0;
+  sub five by five.s1;
+  sub six by six.s2;
+  sub seven by seven.s0;
+  sub eight by eight.s1;
+  sub nine by nine.s2;
+} ADD2;
+lookup FORWARD {
+  sub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0] [zero one two three four five six seven eight nine]' lookup ADD0;
+  sub [zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1] [zero one two three four five six seven eight nine]' lookup ADD1;
+  sub [zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2] [zero one two three four five six seven eight nine]' lookup ADD2;
+  sub [zero one two three four five six seven eight nine]' lookup ADD0;
+} FORWARD;
+lookup BACKWARD {
+  rsub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0 zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1 zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2]' [zero.n one.n two.n three.n four.n five.n six.n seven.n eight.n nine.n zero.tN one.tN two.tN three.tN four.tN five.tN six.tN seven.tN eight.tN nine.tN] by [zero.n one.n two.n three.n four.n five.n six.n seven.n eight.n nine.n zero.n one.n two.n three.n four.n five.n six.n seven.n eight.n nine.n zero.n one.n two.n three.n four.n five.n six.n seven.n eight.n nine.n];
+  rsub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0 zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1 zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2]' [hide.F t.F] by [hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F hide.F];
+  rsub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0 zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1 zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2]' [hide.B t.B] by [hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B hide.B];
+  rsub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0 zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1 zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2]' [hide.FB t.FB] by [hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB hide.FB];
+  rsub [zero.s0 one.s0 two.s0 three.s0 four.s0 five.s0 six.s0 seven.s0 eight.s0 nine.s0 zero.s1 one.s1 two.s1 three.s1 four.s1 five.s1 six.s1 seven.s1 eight.s1 nine.s1 zero.s2 one.s2 two.s2 three.s2 four.s2 five.s2 six.s2 seven.s2 eight.s2 nine.s2]' by [t.FB t.F t.F t.F t.F t.FB t.F t.F t.F t.F t.B one.tN two.tN three.tN four.tN t.B six.tN seven.tN eight.tN nine.tN t.B one.tN two.tN three.tN four.tN t.B six.tN seven.tN eight.tN nine.tN];
+} BACKWARD;
+feature calt { lookup FORWARD; lookup BACKWARD; } calt;
+feature liga { lookup FORWARD; lookup BACKWARD; } liga;
